@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Disc Golf Tracker">
+  <defs>
+    <linearGradient id="disc" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#0f766e" />
+      <stop offset="100%" stop-color="#16a34a" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="#f8fafc" />
+  <circle cx="256" cy="256" r="170" fill="url(#disc)" />
+  <circle cx="256" cy="256" r="110" fill="#ffffff" opacity="0.4" />
+  <circle cx="256" cy="256" r="48" fill="#0f172a" opacity="0.85" />
+</svg>
