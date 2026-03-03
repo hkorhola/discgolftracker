@@ -2,10 +2,13 @@
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, router } from '@inertiajs/vue3';
 import { computed } from 'vue';
+import { useDisplay } from 'vuetify';
 
 const { round } = defineProps({
     round: Object,
 });
+
+const display = useDisplay();
 
 const scores = computed(() =>
     [...(round.scores || [])].sort(
@@ -53,6 +56,7 @@ const editRound = () => router.visit(route('rounds.edit', round.id));
                     <v-btn
                         v-if="round.status === 'in_progress'"
                         color="primary"
+                        size="large"
                         block
                         @click="editRound"
                     >
@@ -63,7 +67,7 @@ const editRound = () => router.visit(route('rounds.edit', round.id));
             <v-col cols="12" lg="8">
                 <v-card elevation="2">
                     <v-card-title>Hole Scores</v-card-title>
-                    <v-table>
+                    <v-table v-if="display.mdAndUp">
                         <thead>
                             <tr>
                                 <th>#</th>
@@ -87,6 +91,21 @@ const editRound = () => router.visit(route('rounds.edit', round.id));
                             </tr>
                         </tbody>
                     </v-table>
+                    <v-list v-else density="comfortable">
+                        <v-list-item v-for="score in scores" :key="score.id">
+                            <v-list-item-title>
+                                Hole {{ score.hole?.number }} · Par {{ score.hole?.par }}
+                            </v-list-item-title>
+                            <v-list-item-subtitle>
+                                Throws: {{ score.strokes ?? '-' }}
+                                <span v-if="score.strokes !== null">
+                                    · To par
+                                    {{ score.strokes - (score.hole?.par ?? 0) > 0 ? '+' : '' }}
+                                    {{ score.strokes - (score.hole?.par ?? 0) }}
+                                </span>
+                            </v-list-item-subtitle>
+                        </v-list-item>
+                    </v-list>
                 </v-card>
             </v-col>
         </v-row>

@@ -1,11 +1,14 @@
 <script setup>
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { Head, router } from '@inertiajs/vue3';
+import { useDisplay } from 'vuetify';
 
 const props = defineProps({
     recentRounds: Array,
     courseCount: Number,
 });
+
+const display = useDisplay();
 
 const goToCourses = () => router.visit(route('courses.index'));
 const goToRounds = () => router.visit(route('rounds.index'));
@@ -24,12 +27,22 @@ const goToRounds = () => router.visit(route('rounds.index'));
                     </p>
                 </v-col>
                 <v-col cols="12" md="4" class="text-right">
-                    <v-btn color="primary" class="mr-2" @click="goToCourses">
-                        Browse Courses
-                    </v-btn>
-                    <v-btn variant="outlined" @click="goToRounds">
-                        My Rounds
-                    </v-btn>
+                    <div v-if="display.smAndDown" class="d-grid gap-2">
+                        <v-btn color="primary" size="large" block @click="goToCourses">
+                            Browse Courses
+                        </v-btn>
+                        <v-btn variant="outlined" size="large" block @click="goToRounds">
+                            My Rounds
+                        </v-btn>
+                    </div>
+                    <div v-else>
+                        <v-btn color="primary" class="mr-2" @click="goToCourses">
+                            Browse Courses
+                        </v-btn>
+                        <v-btn variant="outlined" @click="goToRounds">
+                            My Rounds
+                        </v-btn>
+                    </div>
                 </v-col>
             </v-row>
         </template>

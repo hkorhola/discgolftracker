@@ -46,13 +46,17 @@ const viewCourse = (courseId) => {
                             Par {{ course.par_total }}
                         </v-chip>
                     </v-card-text>
-                    <v-card-actions class="mt-auto">
-                        <v-btn variant="text" color="primary" @click="viewCourse(course.id)">
-                            View
+                    <v-card-actions class="mt-auto flex-column align-stretch">
+                        <v-btn
+                            variant="text"
+                            color="primary"
+                            block
+                            @click="viewCourse(course.id)"
+                        >
+                            View course
                         </v-btn>
-                        <v-spacer />
-                        <v-btn color="primary" @click="startRound(course.id)">
-                            Start Round
+                        <v-btn color="primary" size="large" block @click="startRound(course.id)">
+                            Start round
                         </v-btn>
                     </v-card-actions>
                 </v-card>
